@@ -378,8 +378,8 @@ public class ApnsConnectionImpl implements ApnsConnection {
     private void cacheNotification(ApnsNotification notification) {
         cachedNotifications.add(notification);
         while (cachedNotifications.size() > cacheLength) {
-            cachedNotifications.poll();
-            logger.debug("Removing notification from cache " + notification);
+            final ApnsNotification removed = cachedNotifications.poll();
+            logger.debug("Removing notification from cache " + removed);
         }
     }
 
